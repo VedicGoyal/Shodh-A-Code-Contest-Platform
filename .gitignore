@@ -1,0 +1,35 @@
+# General
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.swp
+
+# Java / Spring Boot
+/backend/build/
+/backend/out/
+/backend/.gradle/
+/backend/target/
+/backend/.idea/
+
+# Node / Next.js
+/frontend/node_modules/
+/frontend/.next/
+/frontend/dist/
+/frontend/.turbo/
+/frontend/.idea/
+
+# Docker artifacts
+*.tar
+/.gradle-wrapper/
+/judge/build/
+
+# VS Code / IDE
+.vscode/
+.idea/
+
+# Environment files
+*.env
+*.env.local
+*.env.development
+*.env.production

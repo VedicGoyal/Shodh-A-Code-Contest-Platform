@@ -1,0 +1,37 @@
+﻿spring:
+  application:
+    name: shodh-a-code-backend
+  datasource:
+    url: jdbc:postgresql://localhost:5432/shodha
+    username: shodh
+    password: shodh
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: 8080
+
+logging:
+  level:
+    root: INFO
+    org.springframework: INFO
+
+judge:
+  executor: local
+  docker:
+    binary: docker
+    image: shodh-a-code-judge:latest
+    memory: 256m
+    cpus: "1"
+    compile-timeout-seconds: 10
+    run-timeout-seconds: 5

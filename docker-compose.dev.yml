@@ -1,0 +1,38 @@
+﻿version: "3.9"
+
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: shodha
+      POSTGRES_USER: shodh
+      POSTGRES_PASSWORD: shodh
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/shodha
+      SPRING_DATASOURCE_USERNAME: shodh
+      SPRING_DATASOURCE_PASSWORD: shodh
+      JUDGE_EXECUTOR: local
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+    volumes:
+      - ./backend/build/libs:/app/libs
+
+  judge:
+    build:
+      context: ./judge
+      dockerfile: Dockerfile
+    image: shodh-a-code-judge:latest
+
+volumes:
+  db-data:
